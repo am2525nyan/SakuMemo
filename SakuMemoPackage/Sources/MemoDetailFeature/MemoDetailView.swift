@@ -84,12 +84,48 @@ public struct MemoDetailView: View {
                 })
                 .buttonStyle(.customButton)
             }
+
+            #if os(iOS)
+            if !store.memo.isArchived {
+                Button {
+                    send(.toggleLiveActivity)
+                } label: {
+                    if store.liveActivityID == nil {
+                        Label("ロック画面に表示", systemImage: "pin")
+                    } else {
+                        Label("ロック画面の表示を終了", systemImage: "pin.slash")
+                    }
+                }
+                .buttonStyle(.bordered)
+                .disabled(store.isChangingLiveActivity)
+                .padding(.top, 4)
+            }
+            #endif
         }
         .padding(.horizontal, 20)
         .dismissKeyboardOnTap()
         .onAppear {
             send(.onAppear)
         }
+        #if os(iOS)
+        .onChange(of: store.memo.text) {
+            send(.liveActivityContentChanged)
+        }
+        .onChange(of: store.memo.date) {
+            send(.liveActivityContentChanged)
+        }
+        .task(id: store.liveActivityID) {
+            await send(.observeLiveActivity).finish()
+        }
+        .alert("ライブアクティビティ", isPresented: Binding(
+            get: { store.liveActivityError != nil },
+            set: { if !$0 { send(.dismissLiveActivityError) } }
+        )) {
+            Button("閉じる", role: .cancel) { send(.dismissLiveActivityError) }
+        } message: {
+            Text(store.liveActivityError ?? "")
+        }
+        #endif
     }
 }
 

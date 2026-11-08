@@ -35,7 +35,7 @@ let package = Package(
         ),
         .target(
             name: "AppFeature",
-            dependencies: [.composableArchitecture, "MemoFeature", "ArchiveFeature", "SettingsFeature", "Components", "Utils"]
+            dependencies: [.composableArchitecture, "MemoFeature", "ArchiveFeature", "SettingsFeature", "Components", "SharedModel", "Utils"]
         ),
         .target(
             name: "AppIntent",
