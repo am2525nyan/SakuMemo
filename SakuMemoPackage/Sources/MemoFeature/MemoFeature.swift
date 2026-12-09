@@ -22,7 +22,7 @@ public struct MemoFeature: Sendable {
         public init() {}
 
         var memo = Memo(text: "")
-        var text: String = ""
+        public var text: String = ""
 
         @Presents var detail: MemoDetailFeature.State?
         @Presents var add: AddMemoFeature.State?

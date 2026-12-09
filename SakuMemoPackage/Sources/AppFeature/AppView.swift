@@ -21,7 +21,6 @@ public struct AppView: View {
 
     public let store: StoreOf<AppFeature>
     @State private var selectedTab = 0
-    @State var text: String = ""
 
     public var body: some View {
         TabView(selection: $selectedTab) {
@@ -31,6 +30,7 @@ public struct AppView: View {
                     //   bannerAdView
                 }
                 .dismissKeyboardOnTap()
+                .modifier(MemoInputAccessoryModifier(store: store))
             }
             Tab("アーカイブ", systemImage: "archivebox.fill", value: 1) {
                 VStack {
@@ -48,7 +48,7 @@ public struct AppView: View {
                 Label("新規メモ", systemImage: "square.and.pencil")
             }
         }
-        .modifier(TabViewBottomAccessoryModifier(text: $text, store: store))
+        .modifier(TabBarBehaviorModifier())
         .onChange(of: selectedTab) { _, newValue in
             if newValue == 3 {
                 selectedTab = 0
@@ -64,29 +64,26 @@ public struct AppView: View {
 //    }
 }
 
-private struct TabViewBottomAccessoryModifier: ViewModifier {
-    @Binding var text: String
+private struct TabBarBehaviorModifier: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(iOS 26.0, *) {
+            content.tabBarMinimizeBehavior(.onScrollDown)
+        } else {
+            content
+        }
+    }
+}
+
+private struct MemoInputAccessoryModifier: ViewModifier {
     let store: StoreOf<AppFeature>
 
     func body(content: Content) -> some View {
         if #available(iOS 26.0, *) {
             content
-                .tabBarMinimizeBehavior(.onScrollDown)
-                .tabViewBottomAccessory {
-                    HStack {
-                        TextField("メモを入力", text: $text)
-                        Button(action: {
-                            store.send(.memo(.view(.addMemo)))
-                        }, label: {
-                            ZStack {
-                                Image(systemName: "paperplane.fill")
-                                    .resizable()
-                                    .frame(width: 20, height: 20)
-                                    .foregroundColor(.mainColor)
-                            }
-                        })
-                    }
-                    .padding(.horizontal, 20)
+                .safeAreaInset(edge: .bottom, spacing: 0) {
+                    TabMemoView(store: store.scope(state: \.memo, action: \.memo))
+                        .padding(.horizontal, 12)
+                        .padding(.bottom, 4)
                 }
         } else {
             content
