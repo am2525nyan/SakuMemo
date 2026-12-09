@@ -70,7 +70,7 @@ public struct MemoView: View {
         }
         .sheet(item: $store.scope(state: \.detail, action: \.presentMemoDetail)) { detail in
             MemoDetailView(store: detail)
-                .presentationDetents([.height(250)])
+                .presentationDetents([.height(310), .large])
                 .presentationDragIndicator(.visible)
                 .presentationBackground(Material.thick)
         }

@@ -60,11 +60,12 @@ public struct SwiftDataRepository: SwiftDataRepositoryProtocol {
     }
 
     public func deleteAllMemos() async throws {
-        await MainActor.run {
+        let deletedIDs = await MainActor.run { () -> Set<UUID> in
             do {
                 let fetchDescriptor = FetchDescriptor<Memo>()
                 let context = container.mainContext
                 let allMemos = try context.fetch(fetchDescriptor)
+                let ids = Set(allMemos.map(\.id))
 
                 for memo in allMemos {
                     context.delete(memo)
@@ -72,10 +73,17 @@ public struct SwiftDataRepository: SwiftDataRepositoryProtocol {
 
                 try context.save()
                 print("全件削除完了！")
+                return ids
             } catch {
                 print("削除に失敗しました: \(error)")
+                return []
             }
         }
+        #if os(iOS)
+        await MemoLiveActivity.stop(memoIDs: deletedIDs)
+        #else
+        _ = deletedIDs
+        #endif
     }
 
     public func deleteMemo(memo: MemoSendable) async throws {
@@ -98,13 +106,17 @@ public struct SwiftDataRepository: SwiftDataRepositoryProtocol {
 
             try context.save()
         }
+        #if os(iOS)
+        await MemoLiveActivity.stop(memoIDs: [memo.id])
+        #endif
     }
 
     public func automaticPriorityValues() async throws {
-        try await MainActor.run {
+        let archivedIDs = try await MainActor.run {
             let context = container.mainContext
             let now = Date()
             let memos = try context.fetch(FetchDescriptor<Memo>())
+            var archivedIDs: Set<UUID> = []
 
             // UserDefaultsから設定値を取得
             let priorityDecreaseStartDays = UserDefaults.standard.object(forKey: "priorityDecreaseStartDays") as? Int ?? 3
@@ -121,11 +133,18 @@ public struct SwiftDataRepository: SwiftDataRepositoryProtocol {
                     // 重要度が0以下かつ設定された日数以上経過したら自動アーカイブ
                     if memo.priorityValue <= 0, dateSinceCreation >= autoArchiveDays {
                         memo.isArchived = true
+                        archivedIDs.insert(memo.id)
                     }
                 }
             }
             try context.save()
+            return archivedIDs
         }
+        #if os(iOS)
+        await MemoLiveActivity.stop(memoIDs: archivedIDs)
+        #else
+        _ = archivedIDs
+        #endif
     }
 }
 

@@ -11,6 +11,8 @@ import ComposableArchitecture
 // import GoogleMobileAds
 import MemoFeature
 import SettingsFeature
+import SharedModel
+import SwiftData
 import SwiftUI
 import Utils
 
@@ -21,6 +23,7 @@ public struct AppView: View {
 
     public let store: StoreOf<AppFeature>
     @State private var selectedTab = 0
+    @Environment(\.modelContext) private var modelContext
     @State var text: String = ""
 
     public var body: some View {
@@ -55,6 +58,20 @@ public struct AppView: View {
                 store.send(.memo(.view(.showAddMemo)))
             }
         }
+        #if os(iOS)
+        .onOpenURL { url in
+            guard let memoID = MemoActivityAttributes.memoID(from: url) else {
+                return
+            }
+            var descriptor = FetchDescriptor<Memo>(predicate: #Predicate { $0.id == memoID && !$0.isArchived })
+            descriptor.fetchLimit = 1
+            guard let memo = try? modelContext.fetch(descriptor).first else {
+                return
+            }
+            selectedTab = 0
+            store.send(.memo(.view(.showDetail(memo))))
+        }
+        #endif
     }
 
 //    private var bannerAdView: some View {

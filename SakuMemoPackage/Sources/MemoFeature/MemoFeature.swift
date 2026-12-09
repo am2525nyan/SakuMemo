@@ -95,7 +95,14 @@ public struct MemoFeature: Sendable {
 
             case let .view(.archive(memo)):
                 memo.isArchived = true
+                #if os(iOS)
+                let memoID = memo.id
+                return .run { _ in
+                    await MemoLiveActivity.stop(memoIDs: [memoID])
+                }
+                #else
                 return .none
+                #endif
 
             case let .view(.showDetail(memo)):
                 state.isShowDetails = true
