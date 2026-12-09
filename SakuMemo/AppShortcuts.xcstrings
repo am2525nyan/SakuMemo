@@ -1,0 +1,10 @@
+{
+  "sourceLanguage" : "ja",
+  "strings" : {
+    "${applicationName}でメモを追加" : {},
+    "${applicationName}でメモを検索" : {},
+    "${applicationName}のメモをロック画面に表示" : {},
+    "${applicationName}のロック画面表示を終了" : {}
+  },
+  "version" : "1.0"
+}

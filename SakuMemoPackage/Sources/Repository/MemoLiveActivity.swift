@@ -66,6 +66,15 @@ public enum MemoLiveActivity {
         }
     }
 
+    @discardableResult
+    public static func stopCurrent() async -> Bool {
+        let activities = activeActivities
+        for activity in activities {
+            await activity.end(nil, dismissalPolicy: .immediate)
+        }
+        return !activities.isEmpty
+    }
+
     private static func activity(for memoID: UUID) -> Activity<MemoActivityAttributes>? {
         activeActivities.first { $0.attributes.memoID == memoID }
     }
