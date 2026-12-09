@@ -9,6 +9,7 @@ let package = Package(
     products: [
         // Products define the executables and libraries a package produces, making them visible to other packages.
         .library(name: "AppFeature", targets: ["AppFeature"]),
+        .library(name: "AppIntent", targets: ["AppIntent"]),
                 .library(name: "AddMemoFeature", targets: ["AddMemoFeature"]),
                 .library(name: "MemoFeature", targets: ["MemoFeature"]),
                 .library(name: "ArchiveFeature", targets: ["ArchiveFeature"]),
@@ -79,7 +80,8 @@ let package = Package(
         .target(
             name: "SettingsFeature",
             dependencies: [.composableArchitecture]
-        )
+        ),
+        .testTarget(name: "AppIntentTests", dependencies: ["AppIntent", "SharedModel"])
     ]
 )
 extension Target.Dependency {

@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A02000000000000000000001 /* AppIntent in Frameworks */ = {isa = PBXBuildFile; productRef = A02000000000000000000002 /* AppIntent */; };
 		A01000000000000000000001 /* SakuMemoLiveActivity.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = A01000000000000000000002 /* SakuMemoLiveActivity.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		A01000000000000000000003 /* SharedModel in Frameworks */ = {isa = PBXBuildFile; productRef = A01000000000000000000004 /* SharedModel */; };
 		720E90A42DB24A140072F07F /* ComposableArchitecture in Frameworks */ = {isa = PBXBuildFile; productRef = 720E90A32DB24A140072F07F /* ComposableArchitecture */; };
@@ -132,6 +133,7 @@
 				72443F8A2F7E6D0A004836EA /* MemoFeature in Frameworks */,
 				72443F922F7E6D0A004836EA /* SharedModel in Frameworks */,
 				72443F822F7E6D0A004836EA /* AppFeature in Frameworks */,
+				A02000000000000000000001 /* AppIntent in Frameworks */,
 				72FEE5A62DF84B0500005059 /* SwiftUINavigation in Frameworks */,
 				72443F882F7E6D0A004836EA /* MemoDetailFeature in Frameworks */,
 				72FEE5A22DF84B0500005059 /* AppKitNavigation in Frameworks */,
@@ -203,6 +205,7 @@
 				7246A4712E6C5F080063FF32 /* GoogleMobileAds */,
 				72443F7F2F7E6D0A004836EA /* AddMemoFeature */,
 				72443F812F7E6D0A004836EA /* AppFeature */,
+				A02000000000000000000002 /* AppIntent */,
 				72443F832F7E6D0A004836EA /* ArchiveFeature */,
 				72443F852F7E6D0A004836EA /* Components */,
 				72443F872F7E6D0A004836EA /* MemoDetailFeature */,
@@ -813,6 +816,10 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		A02000000000000000000002 /* AppIntent */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AppIntent;
+		};
 		A01000000000000000000004 /* SharedModel */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = SharedModel;
